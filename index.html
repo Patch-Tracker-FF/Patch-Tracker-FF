@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Fire | Patch Tracker</title>
+  <style>
+    @font-face {
+      font-family: 'GFF';
+      src: url('./GFF-Latin-Bold.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'GFF', sans-serif;
+    }
+
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Header Bar with FREE FIRE INDIA Banner */
+    .top-header {
+      width: 100%;
+      background: #090909;
+      padding: 10px 16px;
+      text-align: center;
+      border-bottom: 2px solid #f5d000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Main Container */
+    .wrapper {
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .main-title {
+      font-size: 32px;
+      font-weight: normal;
+      font-style: normal;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .sub-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #f5d000;
+      text-transform: uppercase;
+      margin-top: 8px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Dashed Card */
+    .tracker-card {
+      width: 100%;
+      background: #0c0c0d;
+      border: 1px dashed #2a2a2d;
+      border-radius: 18px;
+      padding: 32px 22px 24px;
+      text-align: center;
+    }
+
+    .ob-input-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .ob-prefix {
+      font-size: 22px;
+      font-style: normal;
+      font-weight: normal;
+      color: #8f939b;
+      text-transform: uppercase;
+    }
+
+    .ob-num-input {
+      width: 115px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #6b6f76;
+      font-size: 56px;
+      font-weight: normal;
+      letter-spacing: 4px;
+      text-align: center;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .ob-num-input::placeholder {
+      color: #5c6066;
+    }
+
+    .ob-num-input:focus,
+    .ob-num-input.has-value {
+      color: #f5d000;
+      border-bottom-color: #f5d000;
+    }
+
+    .track-btn {
+      width: 100%;
+      padding: 15px 18px;
+      background: #f5d000;
+      color: #090909;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .track-btn:hover {
+      background: #ffe024;
+    }
+
+    .track-btn:active {
+      transform: scale(0.99);
+    }
+
+    .status-line {
+      margin-top: 20px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #5a5e66;
+    }
+
+    .status-line.confirmed {
+      color: #4caf50;
+    }
+
+    .status-line.expected {
+      color: #f5d000;
+    }
+
+    .status-line.error {
+      color: #ff5252;
+    }
+
+    /* Output Box (Date, Year & Version) */
+    .output-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #1d1d20;
+    }
+
+    .output-box.show {
+      display: block;
+    }
+
+    .output-date {
+      font-size: 24px;
+      font-weight: normal;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .output-date.confirmed {
+      color: #4caf50;
+    }
+
+    .output-date.expected {
+      color: #f5d000;
+    }
+
+    .output-ver {
+      font-size: 13px;
+      color: #9aa0a8;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* Country Schedule Card Below Date & Year */
+    .country-section {
+      display: none;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .country-section.show {
+      display: block;
+    }
+
+    .country-card {
+      width: 100%;
+      background: #0b0b0c;
+      border: 1px solid #1c1c20;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .country-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-bottom: 1px solid #16161a;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+    }
+
+    .country-row:last-child {
+      border-bottom: none;
+    }
+
+    .country-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #e6e8ec;
+      text-transform: uppercase;
+    }
+
+    .flag-emoji {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .country-time {
+      color: #9fa4ad;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .country-row.india-highlight .country-left {
+      color: #f5d000;
+    }
+
+    .country-row.india-highlight .country-time {
+      color: #f5d000;
+    }
+
+    .disclaimer-note {
+      margin-top: 22px;
+      padding: 0 10px;
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: 2px;
+      color: #565a62;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Social Icons & Handle */
+    .social-section {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      background: #141416;
+      border: 1px solid #232327;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a0a4ac;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: #f5d000;
+      color: #f5d000;
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .handle-text {
+      font-size: 11px;
+      letter-spacing: 3px
